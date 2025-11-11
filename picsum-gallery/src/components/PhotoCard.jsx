@@ -7,7 +7,8 @@ export default function PhotoCard({ photo }) {
 
   return (
     <div className="card h-100">
-      <Link to={`/photos/${photo.id}`} style={{ textDecoration: "none", color: "inherit" }}>
+      {/* Pass the loaded photo via router state so the detail page doesn't need to re-fetch */}
+      <Link to={`/photos/${photo.id}`} state={{ photo }} style={{ textDecoration: "none", color: "inherit" }}>
         <img src={thumbUrl} className="card-img-top" alt={photo.author} loading="lazy" />
       </Link>
       <div className="card-body">
